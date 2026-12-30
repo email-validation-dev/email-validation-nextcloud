@@ -24,7 +24,7 @@ const REASONS = {
   bad_key: 'This does not look like an API key.',
   timeout: 'No answer in time, so the address is not checked. The try may have used a credit.',
   connection_error: 'The service could not be reached, so nothing is known.',
-  unexpected_response: 'The service sent an answer the app does not understand.',
+  unexpected_response: 'The service sent an answer the app does not understand. The try may have used a credit.',
   unauthorized: 'The service refuses the API key. Ask your administrator.',
   forbidden: 'The API key lacks a permission. Ask your administrator.',
   insufficient_credits: 'Not enough credits.',

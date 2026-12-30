@@ -14,7 +14,7 @@ use OCP\Http\Client\IClientService;
  * exception (which holds the request) is never passed on.
  */
 class Client {
-	public const VERSION = '1.0.0';
+	public const VERSION = '1.0.1';
 
 	/** Seconds the API may spend on one check: its minimum. */
 	public const CHECK_TIMEOUT_S = 5;
@@ -170,6 +170,9 @@ class Client {
 		if ($status < 200 || $status >= 300) {
 			[$code, $requestId] = self::failure($answer, (string)$response->getHeader('X-Request-Id'), $key);
 			unset($options);
+			if ($requestId === null && ($status === 429 || $status === 503)) {
+				$code = 'unexpected_response'; // something in between answered: whether the check ran is not known
+			}
 			throw new ApiException($status, $code, 'The API answered ' . $code . ' (HTTP ' . $status . ').', $requestId, self::retryAfter((string)$response->getHeader('Retry-After')));
 		}
 		return $answer;
