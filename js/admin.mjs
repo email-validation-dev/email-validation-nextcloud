@@ -7,6 +7,7 @@ const form = root?.querySelector('form');
 if (form) {
   const status = root.querySelector('[role=status]');
   const { url } = root.dataset;
+  // by name, or by id: the key has an id only
   const field = (name) => form.elements.namedItem(name);
   const run = (work) => async (event) => {
     event.preventDefault();
@@ -32,15 +33,15 @@ if (form) {
       stopOnRemove: field('stopOnRemove').checked,
       buttons: field('buttons').checked,
     });
-    field('apiKey').value = '';
-    field('apiKey').placeholder = hasKey ? 'A key is saved' : 'ev_live_…';
+    field('evorg-api-key').value = '';
+    field('evorg-api-key').placeholder = hasKey ? 'A key is saved' : 'ev_live_…';
     field('test').disabled = !hasKey;
     field('remove').disabled = !hasKey;
   };
   form.addEventListener(
     'submit',
     run(async () => {
-      await save(field('apiKey').value.trim() || null);
+      await save(field('evorg-api-key').value.trim() || null);
       return 'Saved.';
     }),
   );

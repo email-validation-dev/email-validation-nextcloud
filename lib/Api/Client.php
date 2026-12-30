@@ -14,7 +14,7 @@ use OCP\Http\Client\IClientService;
  * exception (which holds the request) is never passed on.
  */
 class Client {
-	public const VERSION = '1.0.1';
+	public const VERSION = '1.0.2';
 
 	/** Seconds the API may spend on one check: its minimum. */
 	public const CHECK_TIMEOUT_S = 5;

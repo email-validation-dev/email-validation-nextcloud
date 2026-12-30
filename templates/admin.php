@@ -9,7 +9,7 @@
 	</p>
 	<form>
 		<label>API key
-			<input type="password" name="apiKey" autocomplete="off" spellcheck="false" placeholder="<?php p($_['hasKey'] ? 'A key is saved' : 'ev_live_…'); ?>">
+			<input type="password" id="evorg-api-key" autocomplete="off" spellcheck="false" placeholder="<?php p($_['hasKey'] ? 'A key is saved' : 'ev_live_…'); ?>">
 		</label>
 		<p class="evorg-hint">It needs the permissions Validate addresses, Bulk lists, and Read balance and usage. Give it a daily credit cap.</p>
 		<label>Where addresses are checked

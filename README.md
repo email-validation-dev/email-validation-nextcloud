@@ -22,7 +22,7 @@ your account, and you see the highest cost first.
 The folder must be named `email_validation_org`. In the folder where your Nextcloud keeps added apps, usually `custom_apps`:
 
 ```bash
-git clone --depth 1 --branch 1.0.1 https://github.com/email-validation-dev/email-validation-nextcloud.git email_validation_org
+git clone --depth 1 --branch 1.0.2 https://github.com/email-validation-dev/email-validation-nextcloud.git email_validation_org
 rm -rf email_validation_org/.git
 ```
 
