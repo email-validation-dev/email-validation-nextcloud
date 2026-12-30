@@ -1,6 +1,14 @@
 # Changelog
 
-## [1.0.2] - 2026-12-30
+## [1.0.4] - 2026-12-30
+
+- A clearer message when a list could not be stopped.
+
+## [1.0.3]
+
+- A list stays on the page until our service itself has confirmed that it was stopped or is over.
+
+## [1.0.2]
 
 - Security fixes. Please update to 1.0.2.
 

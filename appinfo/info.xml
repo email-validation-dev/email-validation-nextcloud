@@ -11,7 +11,7 @@
 - **Forms:** check one email question after each response. Its owner sees the numbers of the answers to look at.
 
 This app calls a paid service. It needs an API key of email-validation.org, and each check uses at most one credit of yours. Nothing is checked before you see the highest cost and agree. The app sends no email.]]></description>
-	<version>1.0.2</version>
+	<version>1.0.4</version>
 	<licence>MIT</licence>
 	<author mail="support@email-validation.org" homepage="https://email-validation.org/">Email Validation LLC</author>
 	<namespace>EmailValidationOrg</namespace>

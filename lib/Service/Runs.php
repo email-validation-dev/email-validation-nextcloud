@@ -80,7 +80,7 @@ class Runs {
 		try {
 			$now = $this->view($userId, $id, true);
 		} catch (ApiException $e) {
-			if ($e->status === 404) {
+			if ($e->gone()) {
 				return true; // deleted at the service
 			}
 			throw $e;
@@ -192,7 +192,7 @@ class Runs {
 		try {
 			$this->take($id, $this->client->startJob($run['region'], $run['job_id']));
 		} catch (ApiException $e) {
-			if (!$e->unclear() && $e->status !== 409) {
+			if (!$e->unclear() && !$e->conflict()) {
 				$this->store->releaseRun($id, 'user:' . $userId, $credits, $now);
 			}
 			throw $e;
@@ -203,25 +203,37 @@ class Runs {
 	/**
 	 * Stops a list and takes it off the page. What was checked by then is charged and has no results; the rest is returned.
 	 * A list that ended meanwhile is paid in full: its answers are kept first, and a file stays for its download.
+	 * Without an answer of our API itself the list stays: it may go on and be charged.
 	 */
 	public function cancel(string $userId, string $id): void {
-		$run = $this->own($userId, $id);
+		try {
+			$this->stop($userId, $this->own($userId, $id));
+		} catch (ApiException $e) {
+			throw $e->unclear() || $e->later() || $e->errorCode === 'unexpected_response' ? new Refused('not_stopped') : $e;
+		}
+		$this->store->removeRun($userId, $id);
+	}
+
+	/** @param array<string, mixed> $run */
+	private function stop(string $userId, array $run): void {
 		$ended = $run['state'] === 'completed';
 		if ($run['job_id'] !== null && !$ended && !in_array($run['state'], self::OVER, true)) {
 			try {
-				$this->client->cancelJob($run['region'], $run['job_id']);
+				$job = $this->client->cancelJob($run['region'], $run['job_id']);
+				// one that ended while the Stop was on its way is not stopped: the API then answers with how it is
+				$over = in_array($job['status'], ['finalizing', 'completed'], true);
 			} catch (ApiException $e) {
-				if ($e->status !== 404 && $e->status !== 409) {
+				if (!$e->gone() && !$e->conflict()) {
 					throw $e;
 				}
-				if ($e->status === 409 && !$this->settled($userId, $id)) {
-					throw new Refused('list_ended');
-				}
+				$over = $e->conflict();
+			}
+			if ($over && !$this->settled($userId, $run['id'])) {
+				throw new Refused('list_ended');
 			}
 		} elseif ($ended && $run['kind'] === 'contacts') {
-			$this->settled($userId, $id);
+			$this->settled($userId, $run['id']);
 		}
-		$this->store->removeRun($userId, $id);
 	}
 
 	/** The results file of a CSV list. Cells that a spreadsheet would run as a formula are escaped by the API. */

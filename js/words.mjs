@@ -15,6 +15,7 @@ const REASONS = {
   upload_cut_off: 'The upload was cut off. Nothing was checked. Remove it and upload again.',
   list_open: 'Another list of your contacts is open. Let it end or remove it first, so no address is paid twice.',
   list_ended: 'The list has ended or is about to, so it was not removed. Its results come in a moment.',
+  not_stopped: 'The list could not be stopped or removed now. If it runs, it may go on. Try again in a few minutes.',
   not_ready: 'The list is not ready yet.',
   cost_changed: 'The cost is not the one you saw. Look again, then start.',
   no_email_question: 'This question does not ask for an email address any more.',
@@ -90,6 +91,8 @@ export async function call(method, url, body) {
     throw new Error('connection_error');
   }
   const answer = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(typeof answer?.error === 'string' ? answer.error : 'unexpected_response');
+  // our own server always answers in JSON: a page without it, also one with 200, is not its answer
+  if (!response.ok || answer === null)
+    throw new Error(typeof answer?.error === 'string' ? answer.error : 'unexpected_response');
   return answer;
 }

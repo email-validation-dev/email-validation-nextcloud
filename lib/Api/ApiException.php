@@ -44,6 +44,16 @@ final class ApiException extends \RuntimeException {
 		return $this->refused() && ($this->status === 429 || $this->status === 503) && $this->errorCode !== 'key_daily_cap';
 	}
 
+	/** Our API itself says that it does not have this list (any more). A 404 of anything in between says nothing about it. */
+	public function gone(): bool {
+		return $this->refused() && $this->status === 404;
+	}
+
+	/** Our API itself says that a list cannot do this in its state, for one because it has ended. */
+	public function conflict(): bool {
+		return $this->refused() && $this->status === 409;
+	}
+
 	/** A short line for the log: the code, the HTTP status and the request id. */
 	public function summary(): string {
 		return $this->errorCode . ($this->status > 0 ? ' (HTTP ' . $this->status . ')' : '')
